@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a1a2e">
+<title>WebOS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="login-screen">
+<div class="login-bg"></div>
+<div class="login-container glass">
+<div class="login-logo"><i class="fas fa-circle-nodes"></i></div>
+<h1 class="login-title">WebOS</h1>
+<p class="login-subtitle">Your Browser, Your Desktop</p>
+<div id="user-select" class="user-select"></div>
+<div id="login-form" class="login-form hidden">
+<div id="login-avatar" class="login-avatar"><i class="fas fa-user"></i></div>
+<div id="login-username" class="login-username"></div>
+<div class="password-input-wrap">
+<input type="password" id="login-password" placeholder="Password" autocomplete="current-password">
+<i class="fas fa-eye password-toggle" id="password-toggle"></i>
+</div>
+<button id="login-btn" class="login-btn">Sign In</button>
+<button id="login-back-btn" class="login-back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+<p id="login-error" class="login-error hidden">Incorrect password</p>
+</div>
+<div id="login-no-users" class="hidden">
+<p>No user accounts yet</p>
+<button id="create-account-btn" class="login-btn">Create Account</button>
+<button id="guest-login-btn" class="login-btn secondary">Guest Mode</button>
+</div>
+<div id="register-form" class="login-form hidden">
+<h3>Create Account</h3>
+<input type="text" id="reg-username" placeholder="Username">
+<input type="password" id="reg-password" placeholder="Password">
+<input type="password" id="reg-confirm" placeholder="Confirm Password">
+<button id="register-btn" class="login-btn">Create Account</button>
+<button id="register-back-btn" class="login-back-btn"><i class="fas fa-arrow-left"></i> Back</button>
+<p id="register-error" class="login-error hidden"></p>
+</div>
+</div>
+</div>
+<div id="os-container" class="hidden">
+<div id="desktop">
+<div id="desktop-wallpaper"></div>
+<div id="desktop-icons"></div>
+<div id="desktop-selection" class="hidden"></div>
+</div>
+<div id="windows-container"></div>
+<div id="taskbar">
+<div id="start-btn" class="taskbar-item" title="Start">
+<i class="fas fa-circle-nodes"></i>
+</div>
+<div id="taskbar-apps" class="taskbar-apps"></div>
+<div id="system-tray" class="system-tray">
+<div id="tray-notifications" class="tray-icon" title="Notifications"><i class="fas fa-bell"></i><span id="notif-badge" class="notif-badge hidden">0</span></div>
+<div id="tray-volume" class="tray-icon" title="Volume"><i class="fas fa-volume-up"></i></div>
+<div id="tray-wifi" class="tray-icon" title="Network"><i class="fas fa-wifi"></i></div>
+<div id="tray-battery" class="tray-icon" title="Battery"><i class="fas fa-battery-full"></i></div>
+<div id="tray-clock" class="tray-clock"></div>
+</div>
+</div>
+<div id="start-menu" class="start-menu hidden glass">
+<div class="start-header">
+<div class="start-user-avatar"><i class="fas fa-user"></i></div>
+<div id="start-user-name">User</div>
+</div>
+<div class="start-search">
+<input type="text" id="start-search" placeholder="Search apps...">
+</div>
+<div class="start-apps" id="start-apps"></div>
+<div class="start-footer">
+<button id="start-settings" class="start-footer-btn"><i class="fas fa-cog"></i> Settings</button>
+<button id="start-lock" class="start-footer-btn"><i class="fas fa-lock"></i> Lock</button>
+<button id="start-logout" class="start-footer-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+</div>
+<div id="notif-container" class="notif-container"></div>
+<div id="assistant-btn" class="assistant-fab" title="AI Assistant">
+<i class="fas fa-robot"></i>
+</div>
+<div id="assistant-window" class="assistant-window hidden glass">
+<div class="assistant-header">
+<span><i class="fas fa-robot"></i> AI Assistant</span>
+<button id="assistant-close"><i class="fas fa-times"></i></button>
+</div>
+<div class="assistant-body" id="assistant-body">
+<div class="assistant-message bot">Hello! I'm your WebOS assistant. How can I help?</div>
+</div>
+<div class="assistant-input-wrap">
+<input type="text" id="assistant-input" placeholder="Type a command or question...">
+<button id="assistant-mic" class="assistant-mic-btn"><i class="fas fa-microphone"></i></button>
+<button id="assistant-send"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+<div id="context-menu" class="context-menu hidden glass"></div>
+<div id="alt-tab-switcher" class="alt-tab-switcher hidden"></div>
+</div>
+<div id="toast-container" class="toast-container"></div>
+<script src="js/filesystem.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/windowManager.js"></script>
+<script src="js/desktop.js"></script>
+<script src="js/taskbar.js"></script>
+<script src="js/notification.js"></script>
+<script src="js/keyboard.js"></script>
+<script src="js/appStore.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/apps/fileManager.js"></script>
+<script src="js/apps/browser.js"></script>
+<script src="js/apps/textEditor.js"></script>
+<script src="js/apps/terminal.js"></script>
+<script src="js/apps/settings.js"></script>
+<script src="js/apps/mediaPlayer.js"></script>
+<script src="js/apps/codeEditor.js"></script>
+<script src="js/apps/appStore.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
